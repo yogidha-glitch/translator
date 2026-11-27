@@ -1,3 +1,4 @@
+import dj_database_url
 """
 Django settings for language project.
 
@@ -76,11 +77,11 @@ WSGI_APPLICATION = 'language.wsgi.application'
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+    'default': dj_database_url.config(
+        default="postgres://postgres:yogy004@localhost:5432/translator"
+    )
     }
-}
+
 
 
 # Password validation
