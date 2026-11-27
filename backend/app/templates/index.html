@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Language Translator</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf2f8;
+            text-align: center;
+        }
+        .container {
+            width: 50%;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+        textarea {
+            width: 90%;
+            height: 120px;
+            padding: 10px;
+            margin: 10px;
+        }
+        select, button {
+            padding: 12px;
+            margin: 10px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .result {
+            background: #e8f8f5;
+            padding: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Language Translator</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <h3>Enter Your Text</h3>
+        <textarea name="translate"
+                  placeholder="Enter text here..."
+                  required></textarea>
+        <br>
+        <h3>Select Target Language</h3>
+        <select name="language">
+            <option value="ta">Tamil</option>
+            <option value="hi">Hindi</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="es">Spanish</option>
+            <option value="en">English</option>
+        </select>
+        <br>
+        <button type="submit">Translate</button>
+    </form>
+    {% if result %}
+        <div class="result">
+            <h3>Translated Text</h3>
+            <p>{{ result }}</p>
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>
