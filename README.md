@@ -58,7 +58,7 @@ cd translator-fullstack
    ```
 2. Create a `.env` file inside `frontend/` with:
    ```env
-   VITE_API_URL=http://127.0.0api
+   VITE_API_URL=http://127.0.0.1/api
    ```
 3. Start the React development server:
    ```bash
